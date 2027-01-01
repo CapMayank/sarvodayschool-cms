@@ -4,15 +4,18 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faFacebook, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import { faBars, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { IconProp } from "@fortawesome/fontawesome-svg-core";
 import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
+import { JubileeBand } from "@/components/public/JubileeBadge";
 
 const HERO_HEIGHT = 300; // px — switch to solid after this scroll depth
 
 const Navbar = () => {
+	const pathname = usePathname();
 	const [isOpen, setIsOpen] = useState(false);
 	const [hidden, setHidden] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
@@ -149,6 +152,8 @@ const Navbar = () => {
 					))}
 				</div>
 			</div>
+
+			{pathname === "/" && !isOpen && <JubileeBand />}
 		</header>
 	);
 };

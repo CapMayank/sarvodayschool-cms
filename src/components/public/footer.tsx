@@ -15,6 +15,7 @@ import {
 } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
+import { JubileePlate } from "@/components/public/JubileeBadge";
 
 const Footer = () => {
 	const quickLinks = [
@@ -52,6 +53,7 @@ const Footer = () => {
 							excellence, and character-building to shape future leaders. Since
 							- 2002
 						</p>
+						<JubileePlate />
 					</motion.div>
 
 					{/* Quick Links */}
